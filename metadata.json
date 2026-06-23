@@ -1,0 +1,6 @@
+{
+  "name": "Speedy Bite",
+  "description": "Modern mobile-first website and digital ordering menu for Speedy Bite, Pitampura, Delhi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

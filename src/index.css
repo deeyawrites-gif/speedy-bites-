@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  /* Brand Theme Colors */
+  --color-neon-green: #39FF14;
+  --color-neon-green-dark: #2cd40e;
+  --color-zinc-950: #09090b;
+}
+
+/* Custom styles for smooth scrolling and clean styling */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: var(--font-sans);
+}
+
+/* Custom scrollbar to match neon theme */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #39FF14;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2cd40e;
+}
+
+/* Brutalist Custom Classes */
+.neon-text {
+  color: #39FF14;
+}
+
+.neon-bg {
+  background-color: #39FF14;
+  color: #000000;
+}
+
+.neon-border {
+  border: 2px solid #39FF14;
+  box-shadow: 4px 4px 0px rgba(57, 255, 20, 0.4);
+}
+
+.brutalist-card {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: #09090b;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brutalist-card:hover {
+  border-color: #39FF14;
+  box-shadow: 4px 4px 0px #39FF14;
+  transform: translate(-2px, -2px);
+}
+
+.label-caps {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.hero-text {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.neon-glow {
+  text-shadow: 0 0 10px rgba(57, 255, 20, 0.4), 0 0 20px rgba(57, 255, 20, 0.2);
+}
+
+.neon-btn-glow {
+  box-shadow: 3px 3px 0px rgba(255, 255, 255, 0.2);
+  transition: all 0.2s ease-in-out;
+}
+.neon-btn-glow:hover {
+  box-shadow: 4px 4px 0px #39FF14;
+  transform: translate(-2px, -2px);
+}
+
+/* Force flat sharp edges everywhere to achieve the theme look */
+.rounded-xl, .rounded-2xl, .rounded-3xl, .rounded-full {
+  border-radius: 0px !important;
+}
+
+/* Except simple icons or specific inputs/indicators */
+.rounded-full-force {
+  border-radius: 9999px !important;
+}
+
