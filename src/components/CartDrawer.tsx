@@ -254,6 +254,11 @@ export const CartDrawer: React.FC = () => {
                               src={item.menuItem.image}
                               alt={item.menuItem.name}
                               className="h-14 w-14 object-cover bg-neutral-950 border border-neutral-900"
+                              referrerPolicy="no-referrer"
+                              onError={(e) => {
+                                e.currentTarget.onerror = null;
+                                e.currentTarget.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Crect width='100%25' height='100%25' fill='%2309090b'/%3E%3Ccircle cx='28' cy='28' r='14' fill='none' stroke='%2339ff14' stroke-width='1' opacity='0.3'/%3E%3C/svg%3E";
+                              }}
                             />
                             <div className="flex-1 min-w-0">
                               <h4 className="text-sm font-bold text-white leading-tight uppercase">

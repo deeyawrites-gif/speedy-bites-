@@ -1,11 +1,15 @@
 /// <reference types="vite/client" />
-import { createClient } from '@supabase/supabase-js';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { OrderDetails } from '../types';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+const isConfigured = Boolean(supabaseUrl && supabaseAnonKey);
+
+export const supabase: SupabaseClient | null = isConfigured
+  ? createClient(supabaseUrl!, supabaseAnonKey!)
+  : null;
 
 /**
  * SQL script for the user to create the orders table in their Supabase SQL editor:
@@ -29,6 +33,7 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey);
  * Save order to Supabase orders table
  */
 export async function saveOrderToSupabase(order: OrderDetails): Promise<{ success: boolean; error?: any }> {
+  if (!supabase) return { success: false, error: 'Supabase not configured' };
   try {
     const { data, error } = await supabase
       .from('orders')
@@ -63,6 +68,7 @@ export async function saveOrderToSupabase(order: OrderDetails): Promise<{ succes
  * Fetch orders from Supabase (to show customer's order history)
  */
 export async function fetchOrdersFromSupabase(): Promise<OrderDetails[]> {
+  if (!supabase) return [];
   try {
     const { data, error } = await supabase
       .from('orders')

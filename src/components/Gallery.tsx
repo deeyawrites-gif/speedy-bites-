@@ -40,6 +40,11 @@ export const Gallery: React.FC = () => {
                 alt={item.title}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 referrerPolicy="no-referrer"
+                loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Crect width='100%25' height='100%25' fill='%2309090b'/%3E%3Ccircle cx='300' cy='280' r='90' fill='none' stroke='%2339ff14' stroke-width='1.5' opacity='0.2'/%3E%3Ccircle cx='300' cy='280' r='50' fill='%2339ff14' opacity='0.08'/%3E%3C/svg%3E";
+                }}
               />
 
               {/* Hover Overlay with Icons */}
@@ -97,6 +102,10 @@ export const Gallery: React.FC = () => {
                       alt={activePhoto.title}
                       className="h-full w-full object-cover"
                       referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='100%25' height='100%25' fill='%2309090b'/%3E%3Ccircle cx='400' cy='220' r='100' fill='none' stroke='%2339ff14' stroke-width='1.5' opacity='0.2'/%3E%3Ccircle cx='400' cy='220' r='55' fill='%2339ff14' opacity='0.08'/%3E%3C/svg%3E";
+                      }}
                     />
                   </div>
 
