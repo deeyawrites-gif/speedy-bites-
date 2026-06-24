@@ -124,6 +124,10 @@ export const Hero: React.FC = () => {
                 alt="Delicious Speedy Bite Momos & chicken starters combo"
                 className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                 referrerPolicy="no-referrer"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Crect width='100%25' height='100%25' fill='%2309090b'/%3E%3C/svg%3E";
+                }}
               />
               {/* Overlaid neon ribbon */}
               <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between rounded-2xl bg-black/85 backdrop-blur-md border border-neutral-900 p-4">
